@@ -1,0 +1,11 @@
+# Compiled binaries and object files
+*.exe
+*.out
+*.o
+*.obj
+build/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
