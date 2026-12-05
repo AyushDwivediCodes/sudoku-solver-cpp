@@ -86,11 +86,30 @@ void runSolver(const SudokuSolver::Board& board, int maxSolutions) {
         return;
     }
 
-    std::cout << "\nFound " << solutions.size() << " valid solution(s)";
-    if (maxSolutions > 0 && static_cast<int>(solutions.size()) == maxSolutions) {
-        std::cout << " (capped at limit " << maxSolutions << ")";
+    int differingCells = 0;
+    if (solutions.size() > 1) {
+        for (int r = 0; r < SudokuSolver::SIZE; ++r) {
+            for (int c = 0; c < SudokuSolver::SIZE; ++c) {
+                int firstVal = solutions[0][r][c];
+                for (size_t i = 1; i < solutions.size(); ++i) {
+                    if (solutions[i][r][c] != firstVal) {
+                        ++differingCells;
+                        break;
+                    }
+                }
+            }
+        }
     }
-    std::cout << ":\n";
+
+    if (solutions.size() == 1) {
+        std::cout << "\nUnique-solution board: Found 1 valid solution:\n";
+    } else {
+        std::cout << "\nMulti-solution board: Found " << solutions.size() << " distinct valid solutions";
+        if (maxSolutions > 0 && static_cast<int>(solutions.size()) == maxSolutions) {
+            std::cout << " (capped at limit " << maxSolutions << ")";
+        }
+        std::cout << " (" << differingCells << " cell(s) differ across solutions):\n";
+    }
 
     for (size_t i = 0; i < solutions.size(); ++i) {
         std::cout << "\nSolution #" << (i + 1) << ":\n";
@@ -123,15 +142,16 @@ int main() {
 
         if (choice == 1) {
             int limit = 5;
-            std::cout << "Max solutions to display (e.g., 1 or 5): ";
-            if (!(std::cin >> limit) || limit <= 0) {
+            std::cout << "Max solutions to find (0 = ALL valid solutions, or N >= 1): ";
+            if (!(std::cin >> limit) || limit < 0) {
                 std::cin.clear();
                 limit = 5;
             }
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
+            int effectiveLimit = (limit == 0) ? -1 : limit;
             auto board = readInteractiveBoard();
-            runSolver(board, limit);
+            runSolver(board, effectiveLimit);
         } else if (choice == 2) {
             runSolver(getUniqueSamplePuzzle(), 5);
         } else if (choice == 3) {
