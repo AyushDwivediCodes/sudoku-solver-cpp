@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build application
+        run: g++ -std=c++17 -O2 -Wall -Wextra src/main.cpp src/SudokuSolver.cpp -o sudoku_solver
+
+      - name: Build and run tests
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra tests/test_solver.cpp src/SudokuSolver.cpp -o test_solver
+          ./test_solver

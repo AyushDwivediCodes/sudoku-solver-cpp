@@ -1,5 +1,7 @@
 # Sudoku Solver (C++17)
 
+[![CI](https://github.com/AyushDwivediCodes/sudoku-solver-cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/AyushDwivediCodes/sudoku-solver-cpp/actions/workflows/ci.yml)
+
 A terminal-based Sudoku Solver in C++17 using **bitmask-accelerated backtracking** to validate constraints and **exhaustively generate all valid solutions** for both unique-solution and under-constrained (multi-solution) 9x9 boards.
 
 ## Features
